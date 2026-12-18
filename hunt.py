@@ -91,7 +91,7 @@ def job(i):
     seed = secrets.randbits(32) or 1
     with lock:
         choices = leaders() + [folder / f for f in ("b040_72.csv", "b043_65.csv", "b047.csv")] + [BASELINE]
-        source = secrets.choice(choices) if i % 3 else BASELINE
+        source = secrets.choice(leaders()) if args.focus else secrets.choice(choices)
     exe = ROOT / args.binary
     with subprocess.Popen([str(exe), str(TILES), str(seed), str(args.nodes), "stream"],
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True) as proc:
@@ -113,6 +113,7 @@ if __name__ == "__main__":
     parser.add_argument("--jobs", type=int, default=32)
     parser.add_argument("--nodes", type=int, default=400000000)
     parser.add_argument("--binary", default="solver.exe" if os.name == "nt" else "solver")
+    parser.add_argument("--focus", action="store_true", help="Restart only from the current podium")
     args = parser.parse_args()
     with exclusive():
         recover()
