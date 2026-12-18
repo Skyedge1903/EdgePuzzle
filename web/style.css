@@ -7,8 +7,8 @@
 }
 body {
   margin: auto;
-  max-width: 1180px;
-  padding: 0 4vw 40px;
+
+  padding: 0 0 40px;
   color: #faf8ff;
   background:
     radial-gradient(ellipse at 75% 8%, #21153a, transparent 57%), #090710;
@@ -28,7 +28,10 @@ button {
 header {
   height: 74px;
   border-bottom: 1px solid #ffffff20;
-  color: #b6aac9;
+  margin: 0 5vw;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 a,
 small,
@@ -39,10 +42,47 @@ a {
   text-decoration: none;
   cursor: pointer;
 }
-header a {
-  font-size: 20px;
+.brand,
+#status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand {
+  color: #f7f3ff;
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: -0.05em;
+}
+.brand small {
+  color: inherit;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+.brand:hover {
+  color: #ab93ff;
+}
+.crumb {
+  color: #aba2bd;
+}
+.crumb b {
+  color: #efeafa;
+}
+#status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ab93ff;
+}
+#status.on::before {
+  background: #c0ed9c;
+  box-shadow: 0 0 11px #b5ff72aa;
 }
 main {
+  max-width: 1180px;
+  margin: auto;
+  padding-inline: 4vw;
   display: grid;
   grid-template-columns: 1.55fr 1fr;
   gap: 7%;
@@ -127,12 +167,6 @@ form .row {
 input {
   accent-color: #9666ff;
 }
-#status {
-  color: #d7c2ff;
-}
-#status.on {
-  color: #6bffd3;
-}
 @media (max-width: 800px) {
   main {
     display: block;
@@ -141,16 +175,22 @@ input {
   aside {
     margin-top: 32px;
   }
-  header span:first-of-type {
+  .crumb {
     display: none;
   }
   header {
     height: 58px;
   }
-  body {
+  main {
     max-width: 580px;
   }
   .row {
     font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand small {
+    display: none;
   }
 }

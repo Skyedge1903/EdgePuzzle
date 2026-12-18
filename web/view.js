@@ -90,10 +90,10 @@ function show(d) {
     data?.top.map((t) => t.id).join() != d.top.map((t) => t.id).join();
   data = d;
   $("#status").textContent = d.enabled
-    ? "● Calcul actif"
+    ? "Calcul actif"
     : d.error
       ? "Erreur de calcul"
-      : "○ Calcul arrêté";
+      : "Calcul arrêté";
   $("#status").classList.toggle("on", d.enabled);
   $("#heading").textContent = d.enabled
     ? "Recherche en cours"
@@ -108,6 +108,7 @@ async function refresh() {
   try {
     show(await get("/api/status"));
   } catch {
+    $("#status").classList.remove("on");
     $("#status").textContent = "Hors connexion";
   } finally {
     busy = false;
