@@ -1,0 +1,156 @@
+@font-face {
+  font-family: mono;
+  src: url(mono.woff2);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: auto;
+  max-width: 1180px;
+  padding: 0 4vw 40px;
+  color: #faf8ff;
+  background:
+    radial-gradient(ellipse at 75% 8%, #21153a, transparent 57%), #090710;
+  min-height: 100vh;
+  font:
+    14px mono,
+    monospace;
+}
+header,
+.row,
+button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+header {
+  height: 74px;
+  border-bottom: 1px solid #ffffff20;
+  color: #b6aac9;
+}
+a,
+small,
+h1 span {
+  color: #c4a4ff;
+}
+a {
+  text-decoration: none;
+  cursor: pointer;
+}
+header a {
+  font-size: 20px;
+}
+main {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 7%;
+  align-items: center;
+  padding-top: 4vh;
+}
+h1,
+h2 {
+  font: 600 clamp(34px, 4vw, 60px) system-ui;
+  letter-spacing: -0.06em;
+  margin: 0 0 16px;
+}
+h2 {
+  font-size: 30px;
+  margin: 10px 0;
+}
+canvas {
+  width: 100%;
+  display: block;
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 6px #ffffff0d,
+    0 16px 56px #0005;
+  margin-bottom: 20px;
+  cursor: crosshair;
+}
+small {
+  letter-spacing: 0.15em;
+}
+p,
+label,
+.row,
+output {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #c5bcd6;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  background: #ffffff05;
+  border: 1px solid #ffffff21;
+  border-radius: 12px;
+  padding: 15px;
+  transition: 0.2s;
+}
+button {
+  cursor: pointer;
+}
+#podium button {
+  width: 100%;
+  margin: 10px 0;
+}
+button:hover,
+button[aria-pressed="true"] {
+  border-color: #b390fb;
+  background: #a475ff20;
+}
+strong {
+  font-size: 22px;
+  color: #efe2ff;
+}
+form {
+  border-top: 1px solid #ffffff20;
+  margin-top: 30px;
+  padding-top: 28px;
+}
+form .row {
+  margin: 8px 0;
+}
+#code {
+  letter-spacing: 0.22em;
+  width: 50%;
+}
+#switch {
+  flex: 1;
+  background: #7545db;
+  color: white;
+  justify-content: center;
+}
+input {
+  accent-color: #9666ff;
+}
+#status {
+  color: #d7c2ff;
+}
+#status.on {
+  color: #6bffd3;
+}
+@media (max-width: 800px) {
+  main {
+    display: block;
+    padding-top: 22px;
+  }
+  aside {
+    margin-top: 32px;
+  }
+  header span:first-of-type {
+    display: none;
+  }
+  header {
+    height: 58px;
+  }
+  body {
+    max-width: 580px;
+  }
+  .row {
+    font-size: 12px;
+  }
+}

@@ -1,14 +1,21 @@
-version: '3.8'
-
 services:
   app:
     build: .
-    environment:
-      - PYTHONUNBUFFERED=1
-    restart: always
+    restart: unless-stopped
+    cpus: 1.0
+    init: true
+    volumes:
+      - history:/app/state
     networks:
       - globalNetwork
-
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8050/api/status',timeout=4)"]
+      interval: 60s
+      timeout: 6s
+      retries: 3
+volumes:
+  history:
+    name: edgepuzzle-history
 networks:
   globalNetwork:
     external: true

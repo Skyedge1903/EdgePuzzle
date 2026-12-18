@@ -11,3 +11,5 @@ __pycache__/
 *.o
 .hunt.lock
 *.tmp
+*.key
+Google-Authenticator.html

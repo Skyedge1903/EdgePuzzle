@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr"><link rel="icon" href="/web/pattern1.png">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>EdgePuzzle · 518.fr</title
+  ><link rel="stylesheet" href="/web/style.css" />
+  <script defer src="/web/view.js"></script>
+  <header>
+    <a href="https://518.fr">◈ 518.fr</a><span>LAB / 16 × 16</span
+    ><span id="status">Connexion…</span>
+  </header>
+  <main>
+    <section>
+      <div class="row">
+        <h1>Edge<span>Puzzle</span></h1>
+        <a id="csv">↓ CSV</a>
+      </div>
+      <canvas
+        width="1536"
+        height="1536"
+        aria-label="Grille de la solution sélectionnée"
+      ></canvas>
+      <div class="row">
+        <label><input type="checkbox" id="marks" /> Repérer les pièces B</label
+        ><span id="coords">480 / 480</span>
+      </div>
+    </section>
+    <aside>
+      <small>01 &nbsp; / &nbsp; DOUBLE JEU</small>
+      <h2>Top 3 historique</h2>
+      <p>
+        480 raccords validés. Moins il y a de pièces du second jeu, meilleur est
+        le score.
+      </p>
+      <div id="podium"></div>
+      <form>
+        <small>02 &nbsp; / &nbsp; CALCUL · 1 CŒUR</small>
+        <h2 id="heading">Serveur</h2>
+        <label for="code">Google Authenticator</label>
+        <div class="row">
+          <input
+            id="code"
+            inputmode="numeric"
+            pattern="[0-9]{6}"
+            maxlength="6"
+            placeholder="000000"
+            autocomplete="one-time-code"
+            required
+          /><button id="switch" disabled>Activer</button>
+        </div>
+        <output role="status"></output>
+      </form>
+    </aside>
+  </main>
+</html>
+
