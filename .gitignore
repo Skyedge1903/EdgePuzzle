@@ -1,0 +1,11 @@
+.work/
+state/
+__pycache__/
+*.pyc
+*.exe
+/solver
+.env*
+
+*.pdb
+*.obj
+*.o
